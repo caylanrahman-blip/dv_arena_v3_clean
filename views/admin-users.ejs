@@ -1,0 +1,39 @@
+<%- include("layout-header") %>
+
+<section class="panel">
+  <h2>Gestion des joueurs</h2>
+  <table>
+    <tr>
+      <th>Joueur</th>
+      <th>Rôle</th>
+      <th>Pièces</th>
+      <th>Victoires</th>
+      <th>Défaites</th>
+      <th>Bloqué</th>
+      <th>Gage</th>
+      <th>Actions</th>
+    </tr>
+    <% users.forEach(u => { %>
+      <tr>
+        <td><span class="mini-avatar"><%= u.avatar_letter %></span> <%= u.username %></td>
+        <td><%= u.role %></td>
+        <td><%= u.coins %></td>
+        <td><%= u.total_wins %></td>
+        <td><%= u.total_losses %></td>
+        <td><%= u.blocked ? "Oui" : "Non" %></td>
+        <td><%= u.pledge_text || "" %></td>
+        <td>
+          <form method="post" action="/admin/users/<%= u.id %>/pledge" class="inline-form">
+            <input name="pledge_text" placeholder="Gage">
+            <button>Bloquer</button>
+          </form>
+          <form method="post" action="/admin/users/<%= u.id %>/reinstate" class="inline-form">
+            <button>Réintégrer</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+
+<%- include("layout-footer") %>

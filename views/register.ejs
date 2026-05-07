@@ -1,0 +1,14 @@
+<%- include("layout-header") %>
+<section class="login-wrap single">
+  <form method="post" class="login-form">
+    <h2>Créer un compte joueur</h2>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <label>Pseudo</label>
+    <input name="username" required>
+    <label>Mot de passe</label>
+    <input name="password" type="password" required>
+    <button>Créer le compte</button>
+    <p>Chaque joueur commence avec <strong>100 pièces</strong>.</p>
+  </form>
+</section>
+<%- include("layout-footer") %>

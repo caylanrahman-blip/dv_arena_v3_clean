@@ -1,0 +1,136 @@
+<%- include("layout-header") %>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Bienvenue, <%= user.username %> ! <% if (user.role === "host") { %><span class="badge badge-blue">HÔTE DE LA PARTIE</span><% } %></h1>
+    <p>Créez des sondages, lancez les paris et challengez l’équipe sur des sujets atelier, maintenance et électronique de puissance.</p>
+    <div class="hero-meta">
+      <span>⏱ Saison active : <strong><%= season ? season.name : "Saison active" %></strong></span>
+      <span>⚡ Thème : variateurs & diagnostic</span>
+    </div>
+  </div>
+
+  <div class="hero-board">
+    <div class="pcb"></div>
+    <img src="/dv-logo.png" alt="DV GROUP">
+  </div>
+</section>
+
+<% if (user.blocked) { %>
+  <section class="blocked-panel">
+    <strong>Compte bloqué :</strong> gage non validé.
+    <br>Gage : <strong><%= user.pledge_text %></strong>
+  </section>
+<% } %>
+
+<section class="stat-grid">
+  <div class="stat-card blue">
+    <div class="stat-icon">▣</div>
+    <div><h3><%= stats.pollCount %></h3><p>Sondages créés</p></div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-icon">👥</div>
+    <div><h3><%= stats.userCount %></h3><p>Joueurs inscrits</p></div>
+  </div>
+  <div class="stat-card yellow">
+    <div class="stat-icon">⚡</div>
+    <div><h3><%= stats.totalStake %></h3><p>Pièces engagées</p></div>
+  </div>
+  <div class="stat-card purple">
+    <div class="stat-icon">🏆</div>
+    <div><h3><%= user.coins %></h3><p>Mes pièces</p></div>
+  </div>
+</section>
+
+<div class="main-grid">
+  <section class="panel large">
+    <div class="panel-head">
+      <h2>Sondages en cours</h2>
+      <% if (user.role === "host") { %><a href="/polls/new">Créer un sondage →</a><% } %>
+    </div>
+
+    <% const openPolls = polls.filter(p => p.status === "open").slice(0, 6); %>
+    <% if (openPolls.length === 0) { %>
+      <div class="empty-state">
+        <strong>Aucun sondage actif.</strong>
+        <p>Crée un sondage technique : panne variateur, composant suspect, diagnostic client, essai atelier...</p>
+      </div>
+    <% } %>
+
+    <% openPolls.forEach(poll => { %>
+      <a class="poll-row" href="/polls/<%= poll.id %>">
+        <div class="poll-icon"><%= poll.category === "diagnostic" ? "🔎" : poll.category === "puissance" ? "⚡" : poll.category === "variateur" ? "📟" : "🧩" %></div>
+        <div>
+          <strong><%= poll.title %></strong>
+          <span><%= poll.category %> • Hôte : <%= poll.host_name %></span>
+        </div>
+        <div class="poll-options">
+          <span>Mise 🪙 <%= poll.stake %></span>
+          <span class="open-dot">Ouvert</span>
+        </div>
+      </a>
+    <% }) %>
+  </section>
+
+  <aside class="panel">
+    <div class="panel-head">
+      <h2>Notifications</h2>
+      <a href="/">Voir tout</a>
+    </div>
+
+    <% notifications.forEach(n => { %>
+      <div class="notif-line <%= n.type %>">
+        <div class="notif-icon"><%= n.type === "success" ? "✓" : n.type === "warning" ? "!" : "i" %></div>
+        <span><%= n.message %></span>
+      </div>
+    <% }) %>
+  </aside>
+</div>
+
+<div class="main-grid">
+  <section class="panel large">
+    <h2>Domaines DV GROUP</h2>
+    <div class="expert-grid">
+      <div><div>📟</div><strong>Variateurs de vitesse</strong><span>AC/DC, servo, puissance, bus DC</span></div>
+      <div><div>⚡</div><strong>Électronique de puissance</strong><span>IGBT, MOSFET, redresseurs, onduleurs</span></div>
+      <div><div>🔬</div><strong>Diagnostic</strong><span>Mesures, oscilloscope, recherche panne</span></div>
+      <div><div>🛠</div><strong>Réparation</strong><span>Cartes électroniques, composants, essais</span></div>
+      <div><div>✅</div><strong>Validation atelier</strong><span>Essais charge, sécurité, contrôle final</span></div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="panel-head">
+      <h2>Classement saison</h2>
+      <a href="/">Voir tout</a>
+    </div>
+
+    <% leaderboard.forEach((u, index) => { %>
+      <div class="rank-row">
+        <div class="rank-left">
+          <span class="rank"><%= index + 1 %></span>
+          <span class="mini-avatar"><%= u.avatar_letter %></span>
+          <strong><%= u.username %></strong>
+          <% if (u.role === "host") { %><span class="badge badge-blue">HÔTE</span><% } %>
+          <% if (u.blocked) { %><span class="badge badge-red">BLOQUÉ</span><% } %>
+        </div>
+        <span><%= u.coins %> pts</span>
+      </div>
+    <% }) %>
+  </aside>
+</div>
+
+<% if (user.role === "host") { %>
+<section class="panel">
+  <div class="panel-head">
+    <h2>Administration hôte</h2>
+    <form method="post" action="/admin/season/reset">
+      <button class="danger-btn">Reset saison / remettre les joueurs à 100 pièces</button>
+    </form>
+  </div>
+</section>
+<% } %>
+
+<footer class="footer">© 2026 DV GROUP — Plateforme interne DV ARENA — Électronique de puissance, notre expertise.</footer>
+
+<%- include("layout-footer") %>

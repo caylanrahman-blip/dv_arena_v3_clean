@@ -1,0 +1,73 @@
+<%- include("layout-header") %>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2><%= poll.title %></h2>
+      <p><%= poll.description %></p>
+    </div>
+    <div class="stake-box">🪙 <%= poll.stake %> pièces</div>
+  </div>
+
+  <p class="muted">Catégorie : <strong><%= poll.category %></strong> — Statut : <strong><%= poll.status %></strong></p>
+
+  <% if (user.blocked) { %>
+    <div class="blocked-panel">Compte bloqué : gage non validé. Gage : <strong><%= user.pledge_text %></strong></div>
+  <% } else if (poll.status === "open" && !bet) { %>
+    <form method="post" action="/polls/<%= poll.id %>/bet" class="bet-form">
+      <h3>Choisis ton diagnostic / pari</h3>
+      <% options.forEach(option => { %>
+        <label class="bet-choice">
+          <input type="radio" name="option_id" value="<%= option.id %>" required>
+          <span><%= option.label %></span>
+        </label>
+      <% }) %>
+      <button>Miser <%= poll.stake %> pièces</button>
+    </form>
+  <% } else if (bet) { %>
+    <div class="notif-line info">Tu as déjà participé à ce sondage.</div>
+  <% } %>
+
+  <% if (user.role === "host" && poll.status === "open") { %>
+    <hr>
+    <h3>Clôturer le sondage</h3>
+    <form method="post" action="/polls/<%= poll.id %>/close" class="form-card compact">
+      <label>Résultat gagnant</label>
+      <select name="winning_option_id">
+        <% options.forEach(option => { %>
+          <option value="<%= option.id %>"><%= option.label %></option>
+        <% }) %>
+      </select>
+      <button>Valider le gagnant et distribuer le pot</button>
+    </form>
+  <% } %>
+
+  <% if (poll.status === "closed") { %>
+    <div class="notif-line success">
+      <% const win = options.find(o => o.id === poll.winning_option_id); %>
+      Résultat validé : <strong><%= win ? win.label : "Non défini" %></strong>
+    </div>
+  <% } %>
+</section>
+
+<section class="panel">
+  <h2>Participants</h2>
+  <table>
+    <tr>
+      <th>Joueur</th>
+      <th>Choix</th>
+      <th>Mise</th>
+      <th>Résultat</th>
+    </tr>
+    <% bets.forEach(b => { %>
+      <tr>
+        <td><span class="mini-avatar"><%= b.avatar_letter %></span> <%= b.username %></td>
+        <td><%= b.option_label %></td>
+        <td><%= b.stake %></td>
+        <td><%= b.result %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+
+<%- include("layout-footer") %>

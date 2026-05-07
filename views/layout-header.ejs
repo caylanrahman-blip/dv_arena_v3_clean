@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title><%= appName %> - DV GROUP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="/dv-logo.png" alt="DV GROUP" class="brand-logo">
+      <div class="brand-subtitle">L’électronique de puissance, notre expertise</div>
+    </div>
+
+    <% if (user) { %>
+      <nav class="side-nav">
+        <a href="/" class="active">⌂ Tableau de bord</a>
+        <% if (user.role === "host") { %>
+          <a href="/polls/new">＋ Créer un sondage</a>
+          <a href="/admin/users">♙ Gestion joueurs</a>
+        <% } %>
+        <a href="/">◈ Sondages</a>
+        <a href="/">⚡ Paris techniques</a>
+        <a href="/">🏆 Classement</a>
+        <a href="/">⏱ Historique</a>
+        <a href="/">🔔 Notifications</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="icon-chip">⚙️</div>
+        <h3>Atelier électronique</h3>
+        <p>Variateurs de vitesse, cartes de puissance, bus DC, IGBT, diagnostic et essais.</p>
+      </div>
+    <% } %>
+  </aside>
+
+  <section class="main-area">
+    <header class="topbar">
+      <div class="search-box">⌕ Rechercher un sondage, un joueur, un diagnostic...</div>
+
+      <% if (user) { %>
+        <div class="top-user">
+          <div class="notif-bell">🔔<span>3</span></div>
+          <div class="avatar"><%= user.avatar_letter || user.username.charAt(0).toUpperCase() %></div>
+          <div>
+            <div class="user-name"><%= user.username %> <% if (user.role === "host") { %><span class="badge badge-blue">HÔTE</span><% } %></div>
+            <div class="user-sub"><%= user.coins %> pièces • DV ARENA</div>
+          </div>
+          <form action="/logout" method="post">
+            <button class="ghost-btn">Déconnexion</button>
+          </form>
+        </div>
+      <% } %>
+    </header>
+
+    <main class="content">

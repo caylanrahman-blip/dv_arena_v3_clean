@@ -1,0 +1,39 @@
+<%- include("layout-header") %>
+<section class="panel form-panel">
+  <h2>Créer un sondage technique</h2>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+
+  <form method="post" class="form-card">
+    <label>Titre</label>
+    <input name="title" required placeholder="Ex : Quelle panne est la plus probable sur ce variateur ?">
+
+    <label>Description</label>
+    <textarea name="description" placeholder="Contexte : référence variateur, symptôme, mesures, état bus DC, défaut affiché..."></textarea>
+
+    <label>Catégorie</label>
+    <select name="category">
+      <option value="diagnostic">Diagnostic</option>
+      <option value="variateur">Variateur de vitesse</option>
+      <option value="puissance">Électronique de puissance</option>
+      <option value="atelier">Atelier</option>
+      <option value="fun">Fun interne</option>
+    </select>
+
+    <label>Mise par joueur</label>
+    <select name="stake">
+      <option value="5">5 pièces</option>
+      <option value="10">10 pièces</option>
+      <option value="15">15 pièces</option>
+      <option value="20">20 pièces</option>
+    </select>
+
+    <h3>Choix proposés</h3>
+    <input name="option1" placeholder="Choix 1 : IGBT HS" required>
+    <input name="option2" placeholder="Choix 2 : alimentation auxiliaire HS" required>
+    <input name="option3" placeholder="Choix 3 : condensateur bus DC fatigué">
+    <input name="option4" placeholder="Choix 4 : défaut carte commande">
+
+    <button>Créer le sondage</button>
+  </form>
+</section>
+<%- include("layout-footer") %>

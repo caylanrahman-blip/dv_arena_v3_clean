@@ -1,0 +1,30 @@
+<%- include("layout-header") %>
+<section class="login-wrap">
+  <div class="login-left">
+    <img src="/dv-logo.png" alt="DV GROUP" class="login-logo">
+    <h1>DV ARENA</h1>
+    <p>Plateforme interne de sondages, défis et paris en pièces virtuelles.</p>
+    <div class="login-tags">
+      <span>Variateurs de vitesse</span>
+      <span>Électronique de puissance</span>
+      <span>Diagnostic atelier</span>
+    </div>
+  </div>
+
+  <form method="post" class="login-form">
+    <h2>Connexion</h2>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+
+    <label>Pseudo</label>
+    <input name="username" required placeholder="RACAY">
+
+    <label>Mot de passe</label>
+    <input name="password" type="password" required placeholder="racay123">
+
+    <button>Se connecter</button>
+
+    <p><a href="/register">Créer un compte joueur</a></p>
+    <div class="hint">Hôte par défaut : <strong>RACAY</strong> / <strong>racay123</strong></div>
+  </form>
+</section>
+<%- include("layout-footer") %>
